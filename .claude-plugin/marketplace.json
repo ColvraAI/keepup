@@ -1,0 +1,14 @@
+{
+  "name": "colvra",
+  "description": "keepup, from Colvra.",
+  "owner": {
+    "name": "Colvra"
+  },
+  "plugins": [
+    {
+      "name": "keepup",
+      "source": "./plugin",
+      "description": "Finds the new tools, models and techniques that fit your repo, with each one's number and its source, and makes the change you pick as a draft pull request."
+    }
+  ]
+}

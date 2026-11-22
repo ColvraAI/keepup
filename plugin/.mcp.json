@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "door": {
+      "type": "http",
+      "url": "${KEEPUP_DOOR:-https://uillxssopyeklnhlrkfj.supabase.co/functions/v1/door}"
+    }
+  }
+}
