@@ -8,6 +8,13 @@ This repo is keepup's plugin for Claude Code and Codex: instructions for your co
 
 ## Install
 
+### If you were invited while this repo is private
+
+1. Accept the invitation GitHub emailed you, or open https://github.com/ColvraAI/keepup and accept it there.
+2. Let git on your machine read private repos without asking. With the GitHub CLI, run `gh auth login` and then `gh auth setup-git`, once. An SSH key for GitHub that works without a passphrase prompt does the same.
+3. Install for Claude Code as below. If it says it cannot clone the repo, run `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` and install again.
+4. Open your own repo in Claude Code and type `/keepup`. It takes about 5 to 10 minutes and changes nothing in your code. It may ask you one or two short questions. To see every lever that fits, and to let keepup make a change, ask it to sign you in.
+
 ### Claude Code
 
 In your shell:
