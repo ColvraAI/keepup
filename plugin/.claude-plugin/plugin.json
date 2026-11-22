@@ -1,5 +1,9 @@
 {
   "name": "keepup",
   "version": "0.1.0",
-  "description": "Finds the new tools, models and techniques that fit your repo, with each one's number and its source, and makes the change you pick as a draft pull request."
+  "description": "Finds the new tools, models and techniques that fit your repo, with each one's number and its source, and makes the change you pick as a draft pull request.",
+  "author": {
+    "name": "Colvra",
+    "url": "https://keepup.colvra.ai"
+  }
 }
