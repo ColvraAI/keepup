@@ -4,8 +4,8 @@
 
 keepup reuses what your session found last time at a place when two things hold: its id is not in `changed`, and its answers in the form you send are exactly the kept ones. So keep every answer of a place you did not read again exactly as it came, without rewording a note or a label or recounting, and name in `changed` everything you did read again.
 
-1. List what changed: `git diff --name-status <commit> HEAD`, and add `git status --porcelain` for work not yet committed (both with `-- <subfolder>` when the repo is a subfolder). These lists of names are for you; they are never sent.
-2. For each changed file that is source code, read the file and its diff (`git diff <commit> -- <file>`). Find the places in it, now and before the change.
+1. List what changed: `git diff --name-status '<commit>' HEAD`, and add `git status --porcelain` for work not yet committed (both with `-- '<subfolder>'` when the repo is a subfolder). These lists of names are for you; they are never sent.
+2. For each changed file that is source code, read the file and its diff (`git diff '<commit>' -- '<file>'`, quoted as the skill says). Find the places in it, now and before the change.
    - A place still there keeps the old id of the kept entry it was: the same kind doing the same job, judged from the diff and the old note, even when its note now reads differently. Note its file and line, and add its id to `changed`. Answer its form questions again: read the changed file and, where an answer depends on a caller or another file that did not change, just the part of it you need. An answer the diff does not bear on stays exactly the kept one.
    - A place that is new gets an id the kept form never used, and goes in `changed`.
    - A place the diff removed drops its old entry.
