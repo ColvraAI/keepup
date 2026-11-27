@@ -18,17 +18,18 @@ Instructions for your own coding agent, and the address of keepup's server. Ther
 - For each AI-related place in the code: its kind, the model and provider, counts such as how many tools an agent has, and a short note in plain words on what it is for.
 - A one or two sentence summary of what the product does.
 - Your agent's yes, no or unsure answers to plain questions about those places, your own yes or no where keepup asks you one, and any figure you choose to give, such as tickets a month.
+- If you were invited: your invite key, which Claude Code sends on every call from the plugin's settings; keepup keeps only a hash of it.
 - If you sign in: your GitHub account, the id of the repo's first commit and of the commit the answers were made at, and the links of pull requests keepup opens. If keepup reads a subfolder of a larger repo, also a hash of that subfolder's path mixed with the text of your repo's first commit, its author, date and message, which keepup is never sent, to tell your subfolders apart.
 
 ## What never leaves it
 
 Your code, file paths, names taken from your code, your keys and secrets. Where each place is in your code stays in your agent's conversation.
 
-keepup stores nothing of its own on your disk, the sign-in token included. A change you approve is made in a separate copy of your repo, which stays until you remove it. Your coding tool does keep its own record of each conversation on your machine, and that record holds the token until it expires, some hours after you sign in.
+keepup stores nothing of its own on your disk, the sign-in token included. An invite key you enter is kept by Claude Code in your system's secure credential store, not in a settings file. A change you approve is made in a separate copy of your repo, which stays until you remove it. Your coding tool does keep its own record of each conversation on your machine, and that record holds the token until it expires, some hours after you sign in.
 
 ## What keepup keeps
 
-Without sign-in, only counts, and, to limit calls, a hash of your network address, made with a key keepup holds. That hash is kept the same way with sign-in. It is not tied to your account, so asking keepup to forget you does not reach it; it goes at the first call anyone makes to keepup once about a day has passed since your last call. With sign-in: the answers above and the commit they were made at, your agent's yes, no and unsure answers for each place, your own yes or no where keepup asked you one, the figures you gave, the levers shown, and what happened to each change keepup gave (the pull requests opened among them), so the next run reads only what changed. Ask keepup to forget you and it deletes your sign-in account and everything tied to it, on every repo.
+Without sign-in, only counts, and, to limit calls, a hash of your network address, made with a key keepup holds. That hash is kept the same way with sign-in. It is not tied to your account, so asking keepup to forget you does not reach it; it goes at the first call anyone makes to keepup once about a day has passed since your last call. With sign-in, or with an invite key: the answers above and the commit they were made at, your agent's yes, no and unsure answers for each place, your own yes or no where keepup asked you one, the figures you gave, the levers shown, and what happened to each change keepup gave (the pull requests opened among them), so the next run reads only what changed. If you were invited, it also keeps the email you were invited at, a hash of your key, when you were invited and whether your invite is on. Ask keepup to forget you and it deletes your account and everything tied to it, on every repo, your invite included.
 
 ## What it may do
 

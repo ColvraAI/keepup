@@ -55,11 +55,18 @@ To make a change, sign in, pick a lever and a place, and type `/keepup:keepup-ch
 - For each AI-related place in the code: its kind, the model and provider, counts such as how many tools an agent has, and a short note in plain words on what it is for.
 - A one or two sentence summary of what the product does.
 - Your agent's yes, no or unsure answers to plain questions about those places, your own yes or no where keepup asks you one, and any figure you choose to give, such as tickets a month.
+- If you were invited: your invite key, which Claude Code sends on every call from the plugin's settings; keepup keeps only a hash of it.
 - If you sign in: your GitHub account, the id of the repo's first commit and of the commit the answers were made at, and the links of pull requests keepup opens. If keepup reads a subfolder of a larger repo, also a hash of that subfolder's path mixed with the text of your repo's first commit, its author, date and message, which keepup is never sent, to tell your subfolders apart.
 
 ## What never leaves it
 
 Your code, file paths, names taken from your code, your keys and secrets. Where each place is in your code stays in your agent's conversation.
+
+## By invite
+
+keepup is by invite for now. If you were invited, you got an invite key that starts with `kup_`. In Claude Code, run `/plugin marketplace add ColvraAI/keepup`, then `/plugin install keepup@colvra`, and enter the key when it asks. To enter it later, or to change it, run `/plugin configure keepup@colvra`. Claude Code keeps the key in your system's secure credential store, not in a settings file, and sends it to keepup's server with every call. With a key, you are signed in: there is no browser step and no token, and everything below about a signed-in person holds for you. If you have no key, leave it empty. While keepup answers only the people it invited, it tells you so and shows nothing more; when it is open to everyone, it shows the three levers that fit best without a key.
+
+Your invite key is yours alone: anyone who has it is you to keepup. If it gets out, ask for a new one, and the old one stops working.
 
 ## Sign-in
 
@@ -84,11 +91,11 @@ Without sign-in, keepup keeps counts only, and, to limit calls, a hash of your n
 
 To sign you in, it keeps the GitHub user name that approved the code and a sign-in token, with when each runs out, and clears them some time after. It keeps the code and the token only in a scrambled form that cannot be turned back into them. To keep its limits, it counts your calls over the last minute.
 
-All of it is tied to your sign-in account, which holds what GitHub shares when you sign in, such as your GitHub user name and email address. Supabase, which runs keepup's sign-in, also keeps a record of each sign-in in its own logs for a time; keepup cannot delete that record. The hash of your network address is kept the same way whether or not you are signed in. It is not tied to your account, so asking keepup to forget you does not reach it. It goes at the first call anyone makes to keepup once about a day has passed since your last call.
+All of it is tied to your sign-in account, which holds what GitHub shares when you sign in, such as your GitHub user name and email address. If you were invited, your account holds the email you were invited at, and keepup keeps an id for your invite, the email you were invited at, your invite key only in a scrambled form that cannot be turned back into it, when you were invited, and when your invite was turned off, if it was. Supabase, which runs keepup's sign-in, also keeps a record of each sign-in in its own logs for a time; keepup cannot delete that record. The hash of your network address is kept the same way whether or not you are signed in. It is not tied to your account, so asking keepup to forget you does not reach it. It goes at the first call anyone makes to keepup once about a day has passed since your last call.
 
 ## Deleting it
 
-Sign in to keepup in your terminal, then ask it to forget you. It deletes your sign-in account and everything tied to it, on every repo, and your sign-in token stops working. The hash of your network address goes by itself, as above.
+Sign in to keepup in your terminal, or use your invite key, then ask it to forget you. It deletes your account and everything tied to it, on every repo, your invite included, and your sign-in token or invite key stops working. The hash of your network address goes by itself, as above.
 
 ## Licence
 

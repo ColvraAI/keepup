@@ -1,9 +1,19 @@
 {
   "name": "keepup",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Finds the new tools, models and techniques that fit your repo, with each one's number and its source, and makes the change you pick as a draft pull request.",
   "author": {
     "name": "Colvra",
     "url": "https://keepup.colvra.ai"
+  },
+  "userConfig": {
+    "invite_key": {
+      "type": "string",
+      "title": "Invite key",
+      "description": "The key keepup sent you with your invite. It starts with kup_. Leave it empty if you have none.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
   }
 }

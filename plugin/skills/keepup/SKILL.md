@@ -25,6 +25,7 @@ The person typed this skill's name to start it. That is their go-ahead to send t
 - Read what you need (`run`, `tests`, `rows`, `marks`, `link`, `code`, `wait`, `token`, `github` and the rest) from the structured part of each result. The text part is for the person.
 - A refusal comes as `ok: false`, and the host may mark the result as an error. Show its `why` to the person in the door's words. If it carries `retry_after`, a limit was reached: say when they can try again, and do not call again before then. If the reason is the shape or wording of something you sent, fix that and call again once. Never turn a guess into an answer to get past a refusal. If the door cannot be reached at all, say so in one line and stop.
 - Once the person has signed in, pass `token` on every call that takes one: `shortlist`, `brief`, `more`, `last_run` and `forget`. Hold the token, and `wait`, in this conversation only: never show them, write them to a file, put them in a shell command or hand them to a subagent. A token stands for the person's account and lasts for this session only.
+- `questions` says in `access` how this session reaches keepup. When `access.invite` is `signed-in`, the person is signed in by invite: everywhere this file says signed in, they are, so never call `sign_in` or `sign_in_check`, and leave `token` out of every call; the door knows them from the invite key their host sends. When `access.sign_in` is `off`, keepup is by invite for now: never offer sign-in, and where this file says to offer it or a person asks for it, say in one line that keepup is by invite for now. When `access.invite` is `not-valid`, show the door's line about the invite key once, then go on as without sign-in. If `questions` itself is refused with `state` `by-invite`, keepup answers only people it invited: show its words and stop.
 
 ## 1. Start
 
@@ -119,7 +120,7 @@ Find the row of the latest brief's `rows` whose `n` is that number. Call `more` 
 
 ## 9. Sign-in
 
-When the person types sign in, or asked to at the start, call `sign_in`. Show its text, with the `link` and the `code`: the person opens the link, signs in with GitHub, checks that the page shows the same code, approves, and tells you. Then call `sign_in_check` with `wait`.
+When the person types sign in, or asked to at the start, and is not signed in by invite, call `sign_in`. If its `state` is `by-invite`, show its words in one line and do not offer sign-in again. Show its text, with the `link` and the `code`: the person opens the link, signs in with GitHub, checks that the page shows the same code, approves, and tells you. Then call `sign_in_check` with `wait`.
 
 - `waiting`: say so, and check again when they say they have approved.
 - `expired`: show the door's words (it ran out, or its token was already collected) and offer to start again.

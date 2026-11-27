@@ -2,7 +2,10 @@
   "mcpServers": {
     "door": {
       "type": "http",
-      "url": "${KEEPUP_DOOR:-https://uillxssopyeklnhlrkfj.supabase.co/functions/v1/door}"
+      "url": "${KEEPUP_DOOR:-https://uillxssopyeklnhlrkfj.supabase.co/functions/v1/door}",
+      "headers": {
+        "x-keepup-invite": "${user_config.invite_key}"
+      }
     }
   }
 }
