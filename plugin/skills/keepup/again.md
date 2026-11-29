@@ -15,6 +15,6 @@ keepup reuses what your session found last time at a place when two things hold:
 
 If `last_run` lists `changes`, say in one line each, before you read, what keepup made last time: the lever, and a branch, a patch, or a pull request with its link. The change skill can bring a pull request up to date.
 
-Go on from step 4 of the skill, sending `changed` with `token`, `repo_key` and `commit` (today's `git rev-parse HEAD`). Read only the places each test lists. `files_read` is the count of changed files you read this run.
+Go on from step 4 of the skill, sending `changed` with `repo_key` and `commit` (today's `git rev-parse HEAD`), and with `token` when there is one. Read only the places each test lists. `files_read` is the count of changed files you read this run.
 
 The screen is the same as on a first run, and says what changed under its first line: show it as step 7 of the skill says, and add nothing of your own about what changed. When a mark names a place in `reused`, find its file by its kind and note only then, and read it there to write a `today` line.

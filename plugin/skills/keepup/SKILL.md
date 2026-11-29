@@ -49,7 +49,7 @@ If the person asked to sign in when they started keepup (such as `/keepup sign i
 
 The repo's `repo_key` is its first commit id, the first line of `git rev-list --max-parents=0 HEAD`: an id, not a name, so it may be sent. For a subfolder it is that id, a colon, and a hash that tells the subfolder apart without giving its path away: the SHA-256 in hex of the first commit's text, as `git cat-file commit` prints it, a newline, and the subfolder's path from the top of the repo with no slash at the end, such as `apps/web`. Make it with one command, putting in the first commit id and the path: `{ git cat-file commit '<first commit id>'; printf '\n%s' '<path>'; } | shasum -a 256` (or `sha256sum` in place of `shasum -a 256`), and take the 64 characters before the space. The path goes in single quotes, with any single quote in it written as `'\''`, so the shell runs nothing in it; if you cannot, stop and ask the person. Write the path the same way on every run, so the key stays the same.
 
-With a token, and unless the person asked for a full fresh read, call `last_run` with `token` and `repo_key`. If it returns `found: true` with a `commit` of 40 or 64 lower-case hex characters, and `git cat-file -e '<commit>^{commit}'` succeeds, this is a second run: read [again.md](again.md) and follow it in place of step 3. In every other case, go on to step 3.
+When the person is signed in, with a token or by invite, and unless they asked for a full fresh read, call `last_run` with `repo_key`, and with `token` when there is one. If it returns `found: true` with a `commit` of 40 or 64 lower-case hex characters, and `git cat-file -e '<commit>^{commit}'` succeeds, this is a second run: read [again.md](again.md) and follow it in place of step 3. In every other case, go on to step 3.
 
 ## 3. Fill in the form
 
@@ -64,7 +64,7 @@ Write your private notes as you go, and count every file you open and read, once
 
 ## 4. Shortlist
 
-Call `shortlist` with `answers`, the filled form: `{ version, repo: { <question id>: answer }, places: [{ id, <question id>: answer }] }`, with question ids as `questions` gave them and `version` the form's version. When the person has signed in, add `token`, `repo_key` and `commit` (`git rev-parse HEAD`), so the door keeps this run; on a second run add `changed` as again.md says.
+Call `shortlist` with `answers`, the filled form: `{ version, repo: { <question id>: answer }, places: [{ id, <question id>: answer }] }`, with question ids as `questions` gave them and `version` the form's version. When the person is signed in, with a token or by invite, add `repo_key` and `commit` (`git rev-parse HEAD`), and `token` when there is one, so the door keeps this run; on a second run add `changed` as again.md says.
 
 - `tests` empty: call `brief` with the `run` and `results: []` (step 7). With `none: true` nothing in keepup's list fits, and the brief says so; if the door refuses that call, say in one line that nothing in keepup's list fits this repo yet, and stop.
 - Otherwise each test has a handle (`test`), the places to check (`places`, or `["repo"]` for the repo as a whole), plain `questions` (each an `ask`, and for some a `person` line: the same question put to the person), the `facts` it wants and `ask_person` questions. Places in `reused` are answered from what keepup kept: do not read them for these tests.
