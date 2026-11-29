@@ -28,7 +28,7 @@ claude plugin marketplace add ColvraAI/keepup
 claude plugin install keepup@colvra
 ```
 
-and then enter the key in a session with `/plugin configure keepup@colvra`.
+and then enter the key in a session with `/plugin configure keepup@colvra`, and start a new session.
 
 To update: `claude plugin update keepup@colvra`. Or turn on auto-update for the colvra marketplace in `/plugin`, under Marketplaces. It is off until you turn it on.
 
@@ -42,7 +42,7 @@ In your repo, type `/keepup` in Claude Code (or `/keepup:keepup` if another plug
 
 keepup calls each new tool, model, agent or technique a lever. For each lever that fits, it shows what it is, its number with the exact words and the link the number came from, and where in your repo it fits.
 
-To make a change, type what the end of that screen tells you, such as `/keepup-change 1` (or `/keepup:keepup-change 1`). Before it touches anything, it shows every command it will run and every package it will install, with exact versions. It works in a separate copy of your repo on its own branch, never in the folder you work in, and, for some changes, in an empty scratch folder in your system's temporary folder. It removes that folder when it is done, and the file that holds the pull request's description as soon as the pull request is open. It runs your repo's own checks before and after, and asks you twice: before the change, and before it pushes the branch and opens a draft pull request. It never merges, never pushes to your default branch, never force-pushes, and never writes a key.
+To make a change, type what the end of that screen tells you, such as `/keepup-change 1` (or `/keepup:keepup-change 1`). Before it touches anything, it shows every command it will run, every page it will read and every package it will install, with exact versions. It works in a separate copy of your repo on its own branch, never in the folder you work in, and, for some changes, in an empty scratch folder in your system's temporary folder. It removes that folder when it is done, and the file that holds the pull request's description as soon as the pull request is open. It runs your repo's own checks before and after, and asks you twice: before the change, and before it pushes the branch and opens a draft pull request. It never merges, never pushes to your default branch, never force-pushes, and never writes a key.
 
 ## What keepup is sent
 
@@ -77,7 +77,7 @@ Your invite key is yours alone: anyone who has it is you to keepup. If it gets o
 
 Signing in with GitHub is off while keepup is by invite. When it is on, you ask keepup to sign you in. Your agent shows a link and a short code. You open the link, sign in with GitHub, check that the page shows the same code, and approve. Your agent then tells you which GitHub account approved, and asks if it is yours. The code lasts ten minutes, and the sign-in lasts eight hours.
 
-keepup writes nothing of its own to your disk; your invite key is kept by Claude Code, as above. A change you approve is made in a separate copy of your repo, which stays until you remove it. Your coding tool does keep its own record of each conversation on your machine. With GitHub sign-in, that record keeps the sign-in token's text, which stops working eight hours after you sign in.
+keepup writes nothing of its own to your disk; your invite key is kept by Claude Code, as above. A change you approve is made in a separate copy of your repo, which stays until you remove it; where no pull request can be opened, a patch file and a summary are left beside that copy. Your coding tool does keep its own record of each conversation on your machine. With GitHub sign-in, that record keeps the sign-in token's text, which stops working eight hours after you sign in.
 
 keepup limits how many levers' changes one account gets a day.
 
@@ -91,8 +91,6 @@ A call with no invite key is refused. Without sign-in, keepup keeps counts only,
 - which levers fit, with their numbers, so the next run can say what changed, and which levers you were shown;
 - which of their changes keepup gave your session, and what happened to each: a branch made, a draft pull request opened, with its link, a patch written, or stopped;
 - the date and time of each of these.
-
-For now, with an invite key, each run reads the whole repo again.
 
 To sign you in with GitHub, it keeps the GitHub user name that approved the code and a sign-in token, with when each runs out, and clears them some time after. It keeps the code and the token only in a scrambled form that cannot be turned back into them. To keep its limits, it counts your calls over the last minute.
 

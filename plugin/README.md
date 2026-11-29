@@ -2,7 +2,7 @@
 
 keepup finds the new tools, models, agents and techniques that fit your repo, with a number for each and where that number comes from. When you pick one, it makes the change as a draft pull request for you to review.
 
-keepup is by invite for now: without an invite key it shows you nothing, and signing in with GitHub is off. Your key starts with `kup_`; enter it with `/plugin configure keepup@colvra`.
+keepup is by invite for now: without an invite key it shows you nothing, and signing in with GitHub is off. Your key starts with `kup_`; enter it with `/plugin configure keepup@colvra`, then start a new session.
 
 Start it with `/keepup` in Claude Code (or `/keepup:keepup` if another plugin uses that name). Only you can start it, and starting it is your go-ahead: your agent reads the repo, sends keepup only the facts listed below, and at the end shows you the ones that fit.
 
@@ -41,6 +41,6 @@ Without sign-in, only counts, and, to limit calls, a hash of your network addres
 ## What it may do
 
 - In your repo: read it. It changes no file in the folder you work in.
-- For a change, and only after you say yes to a plan that lists every command and package: make a separate copy of the repo next to it on a new branch (git records the branch and the copy in your repo's .git folder), and, for some changes, an empty scratch folder in your system's temporary folder, which it removes when it is done; install the packages it lists at exact versions, run your repo's own checks before and after, and commit there. Any other step on your machine outside that copy gets its own yes first. If it stops early, it tells you how to remove the copy and the branch.
+- For a change, and only after you say yes to a plan that lists every command, page and package: fetch your remote's default branch, read the maker's pages the plan lists, make a separate copy of the repo next to it on a new branch (git records the branch and the copy in your repo's .git folder), and, for some changes, an empty scratch folder in your system's temporary folder, which it removes when it is done; install the packages it lists at exact versions, run your repo's own checks before and after, and commit there. Any other step on your machine outside that copy gets its own yes first. If it stops early, it tells you how to remove the copy and the branch.
 - After a second yes: push that branch and open a draft pull request, from a description it writes to a file in the scratch folder or the system's temporary folder and removes once the pull request is open. Without a remote or the GitHub or GitLab command-line tool, it leaves a patch file and a summary instead.
 - It never merges, never pushes to your default branch, never force-pushes, and never writes a key.

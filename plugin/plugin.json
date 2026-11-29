@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "keepup",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Finds the new tools, models and techniques that fit your repo, with each one's number and its source, and makes the change you pick as a draft pull request."
 }
